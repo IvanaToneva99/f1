@@ -1,0 +1,34 @@
+<article class="card" [class.sold-out]="!sellable()">
+  @for (edition of [variant()]; track edition.id) {
+    <app-poster-face [poster]="poster()" [variant]="edition" />
+  }
+
+  <div class="editions" role="group" [attr.aria-label]="'Издания на ' + poster().title">
+    @for (edition of poster().variants; track edition.id; let index = $index) {
+      <button
+        type="button"
+        class="edition"
+        [class.gone]="!edition.available || edition.stock < 1"
+        [attr.aria-pressed]="selected() === index"
+        [attr.aria-label]="edition.name + ' издание'"
+        (click)="choose(index)"
+      >
+        <span class="swatch" [style.background]="edition.paper"></span>
+        {{ edition.name }}
+      </button>
+    }
+  </div>
+
+  <div class="copy">
+    <h2>{{ poster().title }}</h2>
+    <p>{{ poster().description }}</p>
+    <p class="stock" [class.out]="!sellable()">{{ availability() }}</p>
+  </div>
+
+  <div class="buy">
+    <p class="price">{{ price() }}</p>
+    <button type="button" class="order" [disabled]="!sellable()" (click)="orderThis()">
+      {{ sellable() ? 'Поръчай в DM' : 'Изчерпано' }}
+    </button>
+  </div>
+</article>

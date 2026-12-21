@@ -1,0 +1,90 @@
+<nav class="cats" aria-label="Категории">
+  @for (item of categories; track item.id) {
+    <button
+      type="button"
+      [attr.aria-pressed]="category() === item.id"
+      (click)="choose(item.id)"
+    >
+      {{ item.label }}
+    </button>
+  }
+</nav>
+
+<div class="page">
+  @if (category() === 'all') {
+    <section class="hero">
+      <img src="products/hero-night.jpg" alt="Болид на нощна улична писта" />
+      <div class="hero-copy">
+        <p class="eyebrow">Магазин</p>
+        <p>Избери категория и поръчай с лично съобщение.</p>
+      </div>
+    </section>
+
+    <section class="aisles" aria-label="Пазарувай по категория">
+      @for (aisle of aisles; track aisle.id) {
+        <button type="button" class="aisle" (click)="choose(aisle.id)">
+          @if (aisle.image) {
+            <img [src]="aisle.image" alt="" />
+          } @else {
+            <span class="aisle-poster" aria-hidden="true">Принтове</span>
+          }
+          <span class="aisle-label">
+            <strong>{{ aisle.label }}</strong>
+            <small>{{ aisle.blurb }}</small>
+          </span>
+        </button>
+      }
+    </section>
+  } @else {
+    <div class="aisle-head">
+      <p class="eyebrow">{{ activeCategory().label }}</p>
+      <p>{{ activeCategory().blurb }}</p>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="status">Зареждане на продуктите...</p>
+  } @else if (error()) {
+    <p class="status error">{{ error() }}</p>
+  } @else {
+    <p class="count">{{ pieceLabel(count()) }}</p>
+
+    <main class="grid">
+      @for (poster of posters(); track poster.id) {
+        <app-poster-card [poster]="poster" (order)="openPoster($event.poster, $event.variant)" />
+      }
+      @for (product of photos(); track product.id) {
+        <app-photo-card [product]="product" (order)="openPhoto($event.product, $event.variant)" />
+      }
+    </main>
+  }
+</div>
+
+<dialog #sheet class="sheet" (close)="onDialogClose()" (click)="onBackdrop($event)">
+  @if (order(); as current) {
+    <div class="sheet-body">
+      @if (current.poster && current.variant) {
+        <app-poster-face [poster]="current.poster" [variant]="current.variant" />
+      } @else {
+        <img class="order-photo" [src]="current.image" [alt]="current.imageAlt ?? ''" />
+      }
+      <div class="sheet-copy">
+        <p class="eyebrow">Поръчка в DM</p>
+        <h2>{{ current.title }}</h2>
+        <p class="edition-line">
+          @if (current.detail) {
+            {{ current.detail }} ·
+          }
+          {{ price(current.price) }}
+        </p>
+        <p class="dm">{{ message(current) }}</p>
+        <div class="sheet-actions">
+          <button type="button" class="copy" (click)="copyMessage(current)">
+            {{ copied() ? 'Копирано' : 'Копирай' }}
+          </button>
+          <button type="button" class="close" (click)="closeOrder()">Затвори</button>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>

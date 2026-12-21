@@ -1,0 +1,157 @@
+<div class="page">
+  @if (!key()) {
+    <section class="panel login">
+      <p class="eyebrow">Админ</p>
+      <h2>Вход за управление</h2>
+      <p>Тук добавяш, редактираш и махаш продукти, и следиш наличността.</p>
+      <label>
+        Код за достъп
+        <input
+          type="password"
+          [ngModel]="keyInput()"
+          (ngModelChange)="keyInput.set($event)"
+          (keyup.enter)="login()"
+        />
+      </label>
+      <button type="button" class="primary" (click)="login()">Влез</button>
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+    </section>
+  } @else {
+    <div class="toolbar">
+      <div>
+        <p class="eyebrow">Админ</p>
+        <h2>Продукти в магазина</h2>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="primary" (click)="startCreate()">Нов продукт</button>
+        <button type="button" class="ghost" (click)="logout()">Изход</button>
+      </div>
+    </div>
+
+    @if (message()) {
+      <p class="ok">{{ message() }}</p>
+    }
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="layout">
+      <section class="panel">
+        <h3>{{ editingId() ? 'Редакция' : 'Нов продукт' }}</h3>
+        <label>
+          Име
+          <input [ngModel]="draft().title" (ngModelChange)="patch({ title: $event })" />
+        </label>
+        <label>
+          Описание
+          <textarea rows="3" [ngModel]="draft().description" (ngModelChange)="patch({ description: $event })"></textarea>
+        </label>
+        <div class="row">
+          <label>
+            Цена (€)
+            <input type="number" min="0" [ngModel]="draft().price" (ngModelChange)="patch({ price: +$event })" />
+          </label>
+          <label>
+            Наличност (бр.)
+            <input type="number" min="0" [ngModel]="draft().stock" (ngModelChange)="patch({ stock: +$event })" />
+          </label>
+        </div>
+        <label>
+          Категория
+          <select [ngModel]="draft().category" (ngModelChange)="patch({ category: $event })">
+            @for (item of categories; track item.id) {
+              <option [value]="item.id">{{ item.label }}</option>
+            }
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" [ngModel]="draft().available" (ngModelChange)="patch({ available: $event })" />
+          В продажба
+        </label>
+        <label>
+          Снимка
+          <input type="file" accept="image/*" (change)="onFile($event)" />
+        </label>
+        <label>
+          Адрес на снимка
+          <input [ngModel]="draft().imageUrl" (ngModelChange)="patch({ imageUrl: $event })" />
+        </label>
+        @if (draft().imageUrl) {
+          <img class="preview" [src]="draft().imageUrl" [alt]="draft().imageAlt || draft().title" />
+        }
+
+        @if (draft().category === 'posters') {
+          <div class="row">
+            <label>
+              Име върху принта
+              <input [ngModel]="draft().artTitle" (ngModelChange)="patch({ artTitle: $event })" />
+            </label>
+            <label>
+              Код
+              <input [ngModel]="draft().code" (ngModelChange)="patch({ code: $event })" />
+            </label>
+          </div>
+          <label>
+            Писта
+            <input [ngModel]="draft().circuit" (ngModelChange)="patch({ circuit: $event })" />
+          </label>
+          <label>
+            Линия на пистата
+            <input [ngModel]="draft().track" (ngModelChange)="patch({ track: $event })" />
+          </label>
+          <div class="variants">
+            <div class="variants-head">
+              <strong>Издания</strong>
+              <button type="button" class="ghost" (click)="addVariant()">Добави издание</button>
+            </div>
+            @for (variant of draft().variants; track $index; let index = $index) {
+              <div class="variant">
+                <input
+                  placeholder="Име"
+                  [ngModel]="variant.name"
+                  (ngModelChange)="patchVariant(index, { name: $event })"
+                />
+                <input
+                  type="number"
+                  min="0"
+                  [ngModel]="variant.stock"
+                  (ngModelChange)="patchVariant(index, { stock: +$event })"
+                />
+                <label class="check">
+                  <input
+                    type="checkbox"
+                    [ngModel]="variant.available"
+                    (ngModelChange)="patchVariant(index, { available: $event })"
+                  />
+                  Налично
+                </label>
+                <button type="button" class="ghost" (click)="removeVariant(index)">Махни</button>
+              </div>
+            }
+          </div>
+        }
+
+        <button type="button" class="primary" [disabled]="busy()" (click)="save()">
+          {{ editingId() ? 'Запази промените' : 'Добави продукта' }}
+        </button>
+      </section>
+
+      <section class="list">
+        @for (product of products(); track product.id) {
+          <article class="item">
+            <div>
+              <strong>{{ product.title }}</strong>
+              <p>{{ price(product.price) }} · {{ availability(product) }}</p>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="ghost" (click)="startEdit(product)">Редакция</button>
+              <button type="button" class="danger" (click)="remove(product)">Изтрий</button>
+            </div>
+          </article>
+        }
+      </section>
+    </div>
+  }
+</div>

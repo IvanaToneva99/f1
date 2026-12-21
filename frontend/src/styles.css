@@ -1,0 +1,72 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+body {
+  color: #f5f5f6;
+  font-family: 'Outfit', sans-serif;
+  background-color: #0a0a0b;
+  background-image:
+    radial-gradient(900px 380px at 12% -120px, rgba(225, 6, 0, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.55), #0a0a0b 520px),
+    linear-gradient(27deg, #131315 5px, transparent 5px),
+    linear-gradient(207deg, #131315 5px, transparent 5px),
+    linear-gradient(27deg, #1b1b1e 5px, transparent 5px),
+    linear-gradient(207deg, #1b1b1e 5px, transparent 5px),
+    linear-gradient(90deg, #161618 10px, transparent 10px);
+  background-size:
+    auto,
+    auto,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    0 0,
+    0 0,
+    0 5px,
+    10px 0,
+    0 10px,
+    10px 5px,
+    0 0;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  z-index: 5;
+  background:
+    linear-gradient(#e10600, #e10600) bottom / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #f5f5f6 0 14px, #0a0a0b 14px 28px);
+}
+
+button,
+dialog {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #ff2a1f;
+  outline-offset: 2px;
+}

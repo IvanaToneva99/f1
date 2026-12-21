@@ -1,0 +1,42 @@
+<article class="card" [class.sold-out]="!sellable()">
+  <div class="gallery-frame">
+    <div class="gallery-lip">
+      <div class="gallery-mat">
+        <span class="tick tl"></span>
+        <span class="tick tr"></span>
+        <span class="tick bl"></span>
+        <span class="tick br"></span>
+        <img [src]="product().image" [alt]="product().alt" />
+      </div>
+    </div>
+  </div>
+
+  @if (product().variants.length) {
+    <div class="editions" role="group" [attr.aria-label]="'Издания на ' + product().title">
+      @for (edition of product().variants; track edition.id; let index = $index) {
+        <button
+          type="button"
+          class="edition"
+          [class.gone]="!edition.available || edition.stock < 1"
+          [attr.aria-pressed]="selected() === index"
+          (click)="choose(index)"
+        >
+          {{ edition.name }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="copy">
+    <h2>{{ product().title }}</h2>
+    <p>{{ product().description }}</p>
+    <p class="stock" [class.out]="!sellable()">{{ availability() }}</p>
+  </div>
+
+  <div class="buy">
+    <p class="price">{{ price() }}</p>
+    <button type="button" class="order" [disabled]="!sellable()" (click)="orderThis()">
+      {{ sellable() ? 'Поръчай в DM' : 'Изчерпано' }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,31 @@
+<div class="gallery-frame">
+  <div class="gallery-lip">
+    <div class="gallery-mat">
+      <span class="tick tl"></span>
+      <span class="tick tr"></span>
+      <span class="tick bl"></span>
+      <span class="tick br"></span>
+<div
+  class="poster"
+  [attr.data-layout]="variant().layout"
+  [style.--paper]="variant().paper"
+  [style.--ink]="variant().ink"
+  [style.--accent]="variant().accent"
+  aria-hidden="true"
+>
+  <div class="poster-top">
+    <span>{{ poster().code }}</span>
+    <span>{{ poster().year }}</span>
+  </div>
+  <svg class="track" viewBox="0 0 160 64" fill="none">
+    <path [attr.d]="poster().track" />
+  </svg>
+  <div class="poster-copy">
+    <p class="circuit">{{ poster().circuit }}</p>
+    <p class="art-title">{{ poster().artTitle }}</p>
+    <p class="edition">{{ variant().name }} издание</p>
+  </div>
+</div>
+    </div>
+  </div>
+</div>

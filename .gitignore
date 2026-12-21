@@ -1,0 +1,9 @@
+# Local shop data
+backend/data/
+backend/uploads/
+backend/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

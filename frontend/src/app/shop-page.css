@@ -1,0 +1,350 @@
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  width: min(1180px, calc(100% - 2.4rem));
+  margin: 0.8rem auto 0;
+}
+
+.cats button {
+  border: 0;
+  background: transparent;
+  color: #c9c9ce;
+  padding: 0.62rem 1.05rem;
+  font: 600 0.78rem/1 'Outfit', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+
+.cats button:hover {
+  color: #fff;
+  background: rgba(225, 6, 0, 0.28);
+}
+
+.cats button[aria-pressed='true'] {
+  color: #fff;
+  background: linear-gradient(180deg, #ff2a1f, #c40500);
+}
+
+.page {
+  width: min(1180px, calc(100% - 2.4rem));
+  margin: 0 auto;
+  padding: 1.3rem 0 3.4rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 5px solid #e10600;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0 60%,
+    rgba(225, 6, 0, 0.95) 60% 61.2%,
+    transparent 61.2% 63%,
+    rgba(225, 6, 0, 0.55) 63% 63.7%,
+    transparent 63.7% 65%,
+    rgba(255, 255, 255, 0.5) 65% 65.3%,
+    transparent 65.3%
+  );
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 1.2rem 1.05rem;
+  background: linear-gradient(transparent, rgba(5, 5, 6, 0.92));
+}
+
+.hero-copy p:last-child {
+  margin: 0.35rem 0 0;
+  max-width: 28rem;
+  font-size: 1.15rem;
+}
+
+.aisles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.aisle {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 3px solid #e10600;
+  background: #111113;
+  color: #f5f5f6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aisle:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 6, 0, 0.8);
+}
+
+.aisle img,
+.aisle-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.aisle-poster {
+  display: grid;
+  place-items: end start;
+  padding: 0.6rem;
+  background: linear-gradient(#0a0a0b 0 58%, #e10600 58% 62%, #f3f3f4 62%);
+  color: #0a0a0b;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aisle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.6rem 0.7rem;
+}
+
+.aisle-label strong {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aisle-label small {
+  color: #a9a9b1;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.aisle-head p:last-child {
+  margin: 0.35rem 0 0;
+  max-width: 36rem;
+  color: #b4b4bb;
+}
+
+.status {
+  margin: 1.2rem 0 0;
+  color: #d9d9de;
+}
+
+.status.error {
+  color: #ff8d86;
+}
+
+.order-photo {
+  display: block;
+  width: min(100%, 210px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 6px solid #cfd2d6;
+  outline: 2px solid #e10600;
+  background: #dcdde0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ff2a1f;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.count {
+  margin: 1.1rem 0 0;
+  padding-left: 0.7rem;
+  border-left: 3px solid #e10600;
+  color: #d9d9de;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.2rem;
+}
+
+.sheet {
+  width: min(640px, calc(100% - 2rem));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #e10600;
+  padding: 0;
+  background: #0e0e10;
+  color: #f5f5f6;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.sheet-body {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 1.1rem;
+  padding: 1rem;
+}
+
+.sheet-copy h2 {
+  margin: 0.35rem 0 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.edition-line {
+  margin: 0.35rem 0 0;
+  color: #ff2a1f;
+  font-size: 0.95rem;
+}
+
+.dm {
+  margin: 0.9rem 0 0;
+  padding: 0.8rem;
+  background: #060607;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #e10600;
+  line-height: 1.45;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.copy,
+.close {
+  border: 0;
+  padding: 0.7rem 1rem;
+  font: 600 0.82rem/1 'Outfit', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.copy {
+  background: linear-gradient(180deg, #ff2a1f, #c40500);
+  color: #fff;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.close {
+  background: transparent;
+  color: #c9c9ce;
+}
+
+@media (max-width: 980px) {
+  .aisles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .cats,
+  .page {
+    width: min(1180px, calc(100% - 1.4rem));
+  }
+
+  .cats button {
+    min-height: 42px;
+    padding: 0.72rem 0.82rem;
+  }
+
+  .page {
+    padding: 1rem 0 2.6rem;
+  }
+
+  .hero img {
+    height: 210px;
+  }
+
+  .hero-copy p:last-child {
+    font-size: 1rem;
+  }
+
+  .aisles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .sheet {
+    width: min(640px, calc(100% - 1rem));
+    max-height: calc(100dvh - 1.4rem);
+    overflow: auto;
+  }
+
+  .sheet-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0.85rem;
+  }
+
+  .sheet-copy {
+    width: 100%;
+  }
+
+  .sheet-copy h2 {
+    font-size: 1.6rem;
+  }
+
+  .order-photo {
+    width: min(100%, 180px);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .sheet-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .aisles {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img {
+    height: 180px;
+  }
+}
