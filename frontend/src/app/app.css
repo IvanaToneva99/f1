@@ -11,6 +11,8 @@
 .nav-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   width: min(1180px, calc(100% - 2.4rem));
   margin: 0 auto;
   padding: 0.7rem 0;
@@ -36,6 +38,27 @@ h1 {
   height: 3.4rem;
   width: auto;
   background: #000;
+}
+
+.links {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.links a {
+  color: #fff;
+  padding: 0.62rem 1.05rem;
+  font: 600 0.78rem/1 'Outfit', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ff2a1f, #c40500);
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+
+.links a:hover {
+  background: linear-gradient(180deg, #ff463c, #e10600);
 }
 
 .site-footer {
@@ -79,5 +102,10 @@ h1 {
 
   .brand img {
     height: 2.8rem;
+  }
+
+  .links a {
+    min-height: 42px;
+    padding: 0.72rem 0.82rem;
   }
 }

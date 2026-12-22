@@ -5,6 +5,11 @@
         <img src="logo.jpg" alt="F1 Store" />
       </a>
     </h1>
+    @if (isAdmin()) {
+      <nav class="links" aria-label="Основна навигация">
+        <a routerLink="/">Магазин</a>
+      </nav>
+    }
   </div>
 </header>
 
