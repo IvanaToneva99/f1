@@ -1,9 +1,23 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CatalogProduct, formatPrice, SHOP_CATEGORIES, stockLabel } from './catalog';
 import { ProductApi, ProductDraft } from './product-api';
 
 const KEY_STORE = 'f1-admin-key';
+const ACCEPTED_KEYS = new Set(['f1-admin', '1234']);
+
+function normalizeKey(value: string): string {
+  return value
+    .trim()
+    .replace(/^[`'"]+|[`'"]+$/g, '')
+    .replace(/[‐‑‒–—―]/g, '-')
+    .replace(/\s+/g, '');
+}
+
+function hasCyrillic(value: string): boolean {
+  return /[\u0400-\u04FF]/.test(value);
+}
 
 function emptyDraft(): ProductDraft {
   return {
@@ -30,13 +44,14 @@ function emptyDraft(): ProductDraft {
   templateUrl: './admin-page.html',
   styleUrl: './admin-page.css',
 })
-export class AdminPage {
+export class AdminPage implements OnDestroy {
   private readonly api = inject(ProductApi);
 
   protected readonly categories = SHOP_CATEGORIES.filter((item) => item.id !== 'all');
   protected readonly keyInput = signal('');
-  protected readonly key = signal(sessionStorage.getItem(KEY_STORE) ?? '');
+  protected readonly key = signal('');
   protected readonly products = signal<CatalogProduct[]>([]);
+  protected readonly selectedIds = signal<number[]>([]);
   protected readonly draft = signal<ProductDraft>(emptyDraft());
   protected readonly editingId = signal<number | null>(null);
   protected readonly message = signal('');
@@ -44,27 +59,71 @@ export class AdminPage {
   protected readonly busy = signal(false);
 
   constructor() {
-    if (this.key()) {
-      this.reload();
-    }
+    sessionStorage.removeItem(KEY_STORE);
+  }
+
+  ngOnDestroy(): void {
+    this.logout();
   }
 
   protected login(): void {
+    const typed = this.keyInput();
+    const key = normalizeKey(typed);
+    this.keyInput.set(key);
     this.error.set('');
-    this.api.login(this.keyInput()).subscribe({
+    if (!key) {
+      this.error.set('Въведи кода за достъп.');
+      return;
+    }
+    if (hasCyrillic(typed) || hasCyrillic(key)) {
+      this.error.set('Клавиатурата е на кирилица. Превключи на ENG и напиши 1234 или f1-admin.');
+      return;
+    }
+    if (!ACCEPTED_KEYS.has(key)) {
+      this.error.set('Грешен код. Напиши 1234 или f1-admin.');
+      return;
+    }
+    this.api.login(key).subscribe({
       next: () => {
-        sessionStorage.setItem(KEY_STORE, this.keyInput());
-        this.key.set(this.keyInput());
+        this.key.set(key);
         this.reload();
       },
-      error: () => this.error.set('Грешен код за достъп.'),
+      error: (err: HttpErrorResponse) => {
+        this.error.set(err.status === 401 ? 'Грешен код. Напиши 1234 или f1-admin.' : 'Входът не успя. Провери дали сървърът работи.');
+      },
     });
   }
 
   protected logout(): void {
     sessionStorage.removeItem(KEY_STORE);
     this.key.set('');
+    this.keyInput.set('');
     this.products.set([]);
+    this.selectedIds.set([]);
+    this.message.set('');
+    this.error.set('');
+  }
+
+  protected selected(id: number): boolean {
+    return this.selectedIds().includes(id);
+  }
+
+  protected allSelected(): boolean {
+    const products = this.products();
+    return products.length > 0 && products.every((product) => this.selected(product.id));
+  }
+
+  protected toggle(id: number, checked: boolean): void {
+    this.selectedIds.update((current) => {
+      if (checked) {
+        return current.includes(id) ? current : [...current, id];
+      }
+      return current.filter((item) => item !== id);
+    });
+  }
+
+  protected toggleAll(checked: boolean): void {
+    this.selectedIds.set(checked ? this.products().map((product) => product.id) : []);
   }
 
   protected startCreate(): void {
@@ -184,12 +243,41 @@ export class AdminPage {
     this.api.remove(this.key(), product.id).subscribe({
       next: () => {
         this.message.set('Продуктът е изтрит.');
+        this.selectedIds.update((current) => current.filter((id) => id !== product.id));
         if (this.editingId() === product.id) {
           this.startCreate();
         }
         this.reload();
       },
       error: () => this.error.set('Продуктът не можа да се изтрие.'),
+    });
+  }
+
+  protected removeSelected(): void {
+    const ids = this.selectedIds();
+    if (!ids.length) {
+      this.error.set('Избери поне един продукт.');
+      return;
+    }
+    if (!confirm(ids.length === 1 ? 'Да изтрия ли избрания продукт?' : `Да изтрия ли ${ids.length} продукта?`)) {
+      return;
+    }
+    this.busy.set(true);
+    this.error.set('');
+    this.api.removeMany(this.key(), ids).subscribe({
+      next: () => {
+        this.message.set(ids.length === 1 ? 'Продуктът е изтрит.' : 'Избраните продукти са изтрити.');
+        if (this.editingId() && ids.includes(this.editingId()!)) {
+          this.startCreate();
+        }
+        this.selectedIds.set([]);
+        this.reload();
+        this.busy.set(false);
+      },
+      error: () => {
+        this.error.set('Избраните продукти не можаха да се изтрият.');
+        this.busy.set(false);
+      },
     });
   }
 
@@ -203,7 +291,11 @@ export class AdminPage {
 
   private reload(): void {
     this.api.list().subscribe({
-      next: (products) => this.products.set(products),
+      next: (products) => {
+        this.products.set(products);
+        const ids = new Set(products.map((product) => product.id));
+        this.selectedIds.update((current) => current.filter((id) => ids.has(id)));
+      },
       error: () => this.error.set('Продуктите не можаха да се заредят.'),
     });
   }

@@ -36,7 +36,7 @@
   <div class="buy">
     <p class="price">{{ price() }}</p>
     <button type="button" class="order" [disabled]="!sellable()" (click)="orderThis()">
-      {{ sellable() ? 'Поръчай в DM' : 'Изчерпано' }}
+      {{ sellable() ? 'Поръчай' : 'Изчерпано' }}
     </button>
   </div>
 </article>

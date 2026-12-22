@@ -4,10 +4,13 @@
       <p class="eyebrow">Админ</p>
       <h2>Вход за управление</h2>
       <p>Тук добавяш, редактираш и махаш продукти, и следиш наличността.</p>
+      <p class="hint">Код за вход: <strong>1234</strong> или <strong>f1-admin</strong>. Пиши на латиница, клавиатура ENG.</p>
       <label>
         Код за достъп
         <input
-          type="password"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
           [ngModel]="keyInput()"
           (ngModelChange)="keyInput.set($event)"
           (keyup.enter)="login()"
@@ -26,6 +29,9 @@
       </div>
       <div class="toolbar-actions">
         <button type="button" class="primary" (click)="startCreate()">Нов продукт</button>
+        <button type="button" class="danger" [disabled]="busy() || !selectedIds().length" (click)="removeSelected()">
+          Изтрий избраните
+        </button>
         <button type="button" class="ghost" (click)="logout()">Изход</button>
       </div>
     </div>
@@ -139,12 +145,23 @@
       </section>
 
       <section class="list">
+        <label class="check select-all">
+          <input type="checkbox" [ngModel]="allSelected()" (ngModelChange)="toggleAll($event)" />
+          Избери всички
+        </label>
         @for (product of products(); track product.id) {
           <article class="item">
-            <div>
-              <strong>{{ product.title }}</strong>
-              <p>{{ price(product.price) }} · {{ availability(product) }}</p>
-            </div>
+            <label class="check pick">
+              <input
+                type="checkbox"
+                [ngModel]="selected(product.id)"
+                (ngModelChange)="toggle(product.id, $event)"
+              />
+              <span>
+                <strong>{{ product.title }}</strong>
+                <p>{{ price(product.price) }} · {{ availability(product) }}</p>
+              </span>
+            </label>
             <div class="item-actions">
               <button type="button" class="ghost" (click)="startEdit(product)">Редакция</button>
               <button type="button" class="danger" (click)="remove(product)">Изтрий</button>

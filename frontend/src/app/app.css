@@ -11,8 +11,6 @@
 .nav-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   width: min(1180px, calc(100% - 2.4rem));
   margin: 0 auto;
   padding: 0.7rem 0;
@@ -30,61 +28,56 @@ h1 {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  color: #f5f5f6;
   text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  height: 3.4rem;
+  width: auto;
+  background: #000;
+}
+
+.site-footer {
+  border-top: 2px solid #e10600;
+  background: rgba(8, 8, 9, 0.94);
+  padding: 1.4rem 0 1.8rem;
+}
+
+.footer-inner {
+  width: min(1180px, calc(100% - 2.4rem));
+  margin: 0 auto;
+}
+
+.site-footer .eyebrow {
+  margin: 0;
+  color: #ff2a1f;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.site-footer h2 {
+  margin: 0.35rem 0 0.9rem;
   font-family: 'Oswald', sans-serif;
-  font-size: 1.7rem;
-  letter-spacing: 0.08em;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.flag {
-  width: 1.35rem;
-  height: 0.72rem;
-  background: repeating-linear-gradient(90deg, #f4efe6 0 4px, #141210 4px 8px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
-}
-
-.links {
-  display: flex;
-  gap: 0.2rem;
-}
-
-.links a {
-  color: #c9c9ce;
-  padding: 0.62rem 1.05rem;
-  font: 600 0.78rem/1 'Outfit', sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-}
-
-.links a:hover {
-  color: #fff;
-  background: rgba(225, 6, 0, 0.28);
-}
-
-.links a.active {
-  color: #fff;
-  background: linear-gradient(180deg, #ff2a1f, #c40500);
 }
 
 @media (max-width: 860px) {
+  .footer-inner {
+    width: min(1180px, calc(100% - 1.4rem));
+  }
+
   .nav-inner {
     width: min(1180px, calc(100% - 1.4rem));
     padding: 0.62rem 0 0.7rem;
   }
 
-  .brand {
-    font-size: 1.45rem;
-    white-space: nowrap;
-  }
-
-  .links a {
-    min-height: 42px;
-    padding: 0.72rem 0.82rem;
+  .brand img {
+    height: 2.8rem;
   }
 }

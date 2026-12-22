@@ -51,6 +51,10 @@ export class ProductApi {
     return this.http.delete<void>(`/api/admin/products/${id}`, { headers: this.headers(key) });
   }
 
+  removeMany(key: string, ids: number[]) {
+    return this.http.post<void>('/api/admin/products/bulk-delete', { ids }, { headers: this.headers(key) });
+  }
+
   upload(key: string, file: File) {
     const body = new FormData();
     body.append('file', file);

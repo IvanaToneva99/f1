@@ -48,6 +48,16 @@ public class ProductService {
 		products.deleteById(id);
 	}
 
+	@Transactional
+	public void deleteMany(List<Long> ids) {
+		if (ids == null || ids.isEmpty()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Избери поне един продукт.");
+		}
+		for (Long id : ids) {
+			delete(id);
+		}
+	}
+
 	private void apply(Product product, ProductRequest request) {
 		if (!CATEGORIES.contains(request.category())) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Невалидна категория.");

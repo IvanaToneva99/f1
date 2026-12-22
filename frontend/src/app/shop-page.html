@@ -16,24 +16,9 @@
       <img src="products/hero-night.jpg" alt="Болид на нощна улична писта" />
       <div class="hero-copy">
         <p class="eyebrow">Магазин</p>
-        <p>Избери категория и поръчай с лично съобщение.</p>
+        <h2>Време е за пазар</h2>
+        <p>Разгледай продуктите в нашия магазин. Избери категория отгоре и виж постерите, картите, играчките, моделите и облеклото.</p>
       </div>
-    </section>
-
-    <section class="aisles" aria-label="Пазарувай по категория">
-      @for (aisle of aisles; track aisle.id) {
-        <button type="button" class="aisle" (click)="choose(aisle.id)">
-          @if (aisle.image) {
-            <img [src]="aisle.image" alt="" />
-          } @else {
-            <span class="aisle-poster" aria-hidden="true">Принтове</span>
-          }
-          <span class="aisle-label">
-            <strong>{{ aisle.label }}</strong>
-            <small>{{ aisle.blurb }}</small>
-          </span>
-        </button>
-      }
     </section>
   } @else {
     <div class="aisle-head">
@@ -47,16 +32,53 @@
   } @else if (error()) {
     <p class="status error">{{ error() }}</p>
   } @else {
-    <p class="count">{{ pieceLabel(count()) }}</p>
+    <p #catalog class="count">{{ rangeLabel() }}</p>
 
-    <main class="grid">
-      @for (poster of posters(); track poster.id) {
-        <app-poster-card [poster]="poster" (order)="openPoster($event.poster, $event.variant)" />
+    @if (count() === 0) {
+      <p class="status">Няма продукти в тази категория.</p>
+    } @else {
+      <main class="grid">
+        @for (poster of posters(); track poster.id) {
+          <app-poster-card [poster]="poster" (order)="openPoster($event.poster, $event.variant)" />
+        }
+        @for (product of photos(); track product.id) {
+          <app-photo-card [product]="product" (order)="openPhoto($event.product, $event.variant)" />
+        }
+      </main>
+
+      @if (pageCount() > 1) {
+        <nav class="pager" aria-label="Страници с продукти">
+          <button type="button" class="pager-step pager-back" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)">
+            Назад
+          </button>
+          <div class="pager-pages">
+            @for (item of pageItems(); track $index) {
+              @if (item === 'gap') {
+                <span class="page-gap" aria-hidden="true">…</span>
+              } @else {
+                <button
+                  type="button"
+                  [attr.aria-current]="item === currentPage() ? 'page' : null"
+                  [attr.aria-label]="'Страница ' + item"
+                  (click)="goToPage(item)"
+                >
+                  {{ item }}
+                </button>
+              }
+            }
+          </div>
+          <button
+            type="button"
+            class="pager-step pager-next"
+            [disabled]="currentPage() === pageCount()"
+            (click)="goToPage(currentPage() + 1)"
+          >
+            Напред
+          </button>
+          <p class="pager-status">Страница {{ currentPage() }} от {{ pageCount() }}</p>
+        </nav>
       }
-      @for (product of photos(); track product.id) {
-        <app-photo-card [product]="product" (order)="openPhoto($event.product, $event.variant)" />
-      }
-    </main>
+    }
   }
 </div>
 
@@ -69,7 +91,7 @@
         <img class="order-photo" [src]="current.image" [alt]="current.imageAlt ?? ''" />
       }
       <div class="sheet-copy">
-        <p class="eyebrow">Поръчка в DM</p>
+        <p class="eyebrow">Поръчка</p>
         <h2>{{ current.title }}</h2>
         <p class="edition-line">
           @if (current.detail) {
@@ -77,11 +99,9 @@
           }
           {{ price(current.price) }}
         </p>
-        <p class="dm">{{ message(current) }}</p>
+        <p class="order-note">За да поръчаш този артикул, трябва да ни пишеш в Instagram или на имейл.</p>
+        <app-contacts />
         <div class="sheet-actions">
-          <button type="button" class="copy" (click)="copyMessage(current)">
-            {{ copied() ? 'Копирано' : 'Копирай' }}
-          </button>
           <button type="button" class="close" (click)="closeOrder()">Затвори</button>
         </div>
       </div>

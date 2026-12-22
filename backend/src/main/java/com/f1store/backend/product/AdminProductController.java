@@ -38,4 +38,13 @@ public class AdminProductController {
 	public void delete(@PathVariable Long id) {
 		products.delete(id);
 	}
+
+	@PostMapping("/bulk-delete")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void deleteMany(@RequestBody BulkDeleteRequest request) {
+		products.deleteMany(request.ids());
+	}
+
+	public record BulkDeleteRequest(java.util.List<Long> ids) {
+	}
 }

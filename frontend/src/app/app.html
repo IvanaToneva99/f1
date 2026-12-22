@@ -2,15 +2,18 @@
   <div class="nav-inner">
     <h1>
       <a routerLink="/" class="brand">
-        <span class="flag" aria-hidden="true"></span>
-        F1 Store
+        <img src="logo.jpg" alt="F1 Store" />
       </a>
     </h1>
-    <nav class="links" aria-label="Основна навигация">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Магазин</a>
-      <a routerLink="/admin" routerLinkActive="active">Админ</a>
-    </nav>
   </div>
 </header>
 
 <router-outlet />
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="eyebrow">Контакти</p>
+    <h2>Пиши ни за поръчка</h2>
+    <app-contacts />
+  </div>
+</footer>
